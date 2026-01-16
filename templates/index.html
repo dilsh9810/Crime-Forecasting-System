@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Crime Forecast | Input</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <style>
+        body { background-color: #f8f9fa; }
+        .card { border-radius: 15px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    </style>
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-6">
+                <div class="card p-4">
+                    <h2 class="text-center mb-4 text-primary">Crime Forecasting System</h2>
+                    <form action="/predict" method="post">
+                        <div class="mb-3">
+                            <label class="form-label">Forecast Year</label>
+                            <input type="number" name="year" class="form-control" placeholder="e.g., 2026" required>
+                        </div>
+
+                        <div class="mb-3">
+                            <label class="form-label">Crime Category</label>
+                            <select name="category" class="form-select" required>
+                                {% for cat in categories %}
+                                <option value="{{ cat }}">{{ cat }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+
+                        <div class="mb-4">
+                            <label class="form-label">Previous Crime Count (Current Year)</label>
+                            <input type="number" step="any" name="prev_count" class="form-control" placeholder="e.g., 55" required>
+                            <div class="form-text">Historical data helps the model predict the trend.</div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button type="submit" class="btn btn-primary btn-lg text-uppercase fw-bold">Generate Forecast</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
